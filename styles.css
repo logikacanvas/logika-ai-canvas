@@ -183,3 +183,45 @@ footer{background:#fff;border-top:1px solid #e2ebf2}
   .button{width:100%}
   .section-copy h2,.section-head h2{font-size:38px}
 }
+
+/* December 2026 brand and portfolio adjustments */
+:root{--header:100px}
+.nav-wrap{grid-template-columns:minmax(345px,1fr) auto minmax(68px,.5fr);gap:18px}
+.brand img{width:368px;max-height:92px}
+.main-nav{gap:23px}
+.main-nav a{white-space:nowrap;padding:39px 0 35px}
+.footer-grid{min-height:132px;grid-template-columns:390px 1fr auto}
+.footer-grid img{width:370px;max-height:105px}
+.project-card{min-height:286px;align-items:stretch}
+.project-copy{display:flex;flex-direction:column;min-width:0}
+.project-copy>p:not(.micro){margin-bottom:0}
+.project-links{margin-top:auto;padding-top:23px;gap:20px;align-items:center}
+.project-visual{align-self:center}
+.project-try-link{text-decoration:none;color:inherit}
+.project-try-link:hover{box-shadow:0 10px 26px rgba(18,104,238,.13);border-color:#96cdea}
+.project-try-link:focus-visible{outline:3px solid #1268ee;outline-offset:3px}
+@media(max-width:1200px) and (min-width:761px){
+  :root{--header:90px}
+  .nav-wrap{grid-template-columns:minmax(245px,1fr) auto 66px;gap:12px}
+  .brand img{width:min(29vw,295px);max-height:76px}
+  .main-nav{gap:15px}
+  .main-nav a{font-size:13px;padding:34px 0 29px}
+  .social-nav{gap:12px}
+  .footer-grid{grid-template-columns:315px 1fr auto}
+  .footer-grid img{width:305px;max-height:90px}
+}
+@media(max-width:760px){
+  :root{--header:82px}
+  .nav-wrap{grid-template-columns:minmax(0,1fr) auto auto;gap:9px}
+  .brand img{width:min(235px,55vw);max-height:70px}
+  .main-nav a{padding:15px 10px}
+  .project-card{min-height:0}
+  .project-links{margin-top:0;padding-top:18px}
+  .footer-grid{min-height:0;grid-template-columns:1fr}
+  .footer-grid img{width:min(330px,82vw);max-height:100px}
+}
+@media(max-width:370px){
+  .brand img{width:min(190px,52vw)}
+  .social-nav{gap:7px}
+  .social-nav svg{width:21px;height:21px}
+}
