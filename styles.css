@@ -408,3 +408,30 @@ body{background:#f9fcff}
   html{scroll-behavior:auto}
   .button,.article-card{transition:none}
 }
+
+/* V3 visual QA fixes: desktop Working Canvas connectors and narrow-screen spacing. */
+.canvas-flow-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.canvas-flow-lines path{fill:none;stroke:#4c95e8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.canvas-wrap .canvas-card{z-index:1}
+.canvas-card i{top:50%;transform:translateY(-50%);right:15px}
+.finsight-visual{isolation:isolate}
+.finsight-visual .voice-ring-a{width:96px;height:96px;transform:translateY(-12px)}
+.finsight-visual .voice-ring-b{width:68px;height:68px;transform:translateY(-12px)}
+.finsight-visual .voice-core{transform:translateY(-12px)}
+.finsight-visual span{bottom:7px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);font-size:10px;line-height:1.2;letter-spacing:.08em;padding:5px 9px;background:rgba(255,255,255,.95);border:1px solid #d9e8f5;border-radius:7px;color:#37618b;z-index:3}
+@media(max-width:1100px){
+ .canvas-flow-lines{display:none}
+ .canvas-card i{top:50%;transform:translateY(-50%);right:12px}
+}
+@media(max-width:760px){
+ .canvas-wrap{height:320px}
+ .canvas-card,.card-one,.card-two,.card-three{min-height:78px;display:flex;align-items:center}
+ .canvas-card strong{max-width:calc(100% - 4px);margin:0}
+ .canvas-card i{top:50%;transform:translateY(-50%);right:10px}
+ .finsight-visual span{font-size:10px;bottom:7px}
+}
+@media(max-width:430px){
+ .canvas-card,.card-one,.card-two,.card-three{padding-right:52px}
+ .canvas-card i{width:36px;height:36px;font-size:20px;right:9px}
+ .finsight-visual .voice-ring-a{width:94px;height:94px}
+}
