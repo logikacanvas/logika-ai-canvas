@@ -19,9 +19,9 @@
         <img src="assets/logo-horizontal-light.svg" alt="Logika AI Canvas. Ideas, Insights, Impact." />
       </a>
 
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
 
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" id="primary-navigation" aria-label="Primary navigation">
         <a href="#approach" data-section="approach">Approach</a>
         <a href="#work" data-section="work">Portfolio</a>
         <a href="#insights" data-section="insights">Articles &amp; Insights</a>
@@ -40,72 +40,72 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="home">
-      <div class="orb orb-a"></div>
-      <div class="orb orb-b"></div>
-      <div class="wave wave-one"></div>
-
+    <section class="hero v3-hero" id="home">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">PRACTICAL AI</p>
-          <h1>Make AI <span>practical, measurable, and human.</span></h1>
-          <p class="hero-lede">Exploring practical ways to bring AI, people, process, and governance together.</p>
-
+          <h1>Practical AI Transformation <span>on the Canvas</span></h1>
+          <p class="hero-lede">Turn AI ideas into real outcomes through project prototypes, focused experiments, and applied insights for practical AI transformation.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#work">Explore the portfolio</a>
-            <a class="button button-secondary" href="#insights">Read articles</a>
+            <a class="button button-primary" href="#approach">Explore the Approach <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#work">View Portfolio</a>
           </div>
         </div>
-
-        <div class="canvas-wrap" aria-label="The Working Canvas">
+        <div class="canvas-wrap" aria-label="The working canvas: frame, redesign and prove">
           <div class="canvas-label">THE WORKING CANVAS</div>
           <div class="canvas-connector c1"></div>
           <div class="canvas-connector c2"></div>
-
           <article class="canvas-card card-one">
-            <span>01</span>
-            <strong>Frame the real<br>problem</strong>
-            <i>💡</i>
+            <strong>Frame the real problem</strong>
+            <i aria-hidden="true">💡</i>
           </article>
-
           <article class="canvas-card card-two">
-            <span>02</span>
             <strong>Redesign the work</strong>
-            <i>◎</i>
+            <i aria-hidden="true">↻</i>
           </article>
-
           <article class="canvas-card card-three">
-            <span>03</span>
-            <strong>Prove what<br>changed</strong>
-            <i>▥</i>
+            <strong>Prove what changed</strong>
+            <i aria-hidden="true">▥</i>
           </article>
         </div>
       </div>
     </section>
 
     <section class="section approach-section" id="approach">
-      <div class="shell approach-layout">
-        <div class="section-copy">
-          <p class="eyebrow">THE APPROACH</p>
-          <h2>From ideas to <span>meaningful outcomes.</span></h2>
-          <p>A clear lens for designing AI-enabled work that is useful, accountable, and grounded in real outcomes.</p>
+      <div class="shell">
+        <div class="v3-section-title">
+          <h2>Approach</h2>
+          <p>A practical approach that combines proven frameworks, rapid experimentation and implementation thinking to deliver measurable AI-enabled outcomes.</p>
         </div>
-
         <div class="approach-list">
           <article class="approach-card">
-            <span class="qnum">01</span>
+            <div class="approach-card-head">
+              <span class="approach-icon" aria-hidden="true">▱</span>
+              <span class="qnum">01</span>
+              <span class="approach-category">PRACTICAL<br>FRAMEWORKS</span>
+            </div>
             <h3>What should change?</h3>
-            <p>Start with the outcome and the work around it, not with a tool looking for a use case.</p>
+            <p>Start with the real problem. Use practical frameworks to identify opportunities, define outcomes and prioritize meaningful change.</p>
+            <div class="approach-accent" aria-hidden="true"></div>
           </article>
           <article class="approach-card">
-            <span class="qnum blue">02</span>
+            <div class="approach-card-head">
+              <span class="approach-icon violet" aria-hidden="true">⚗</span>
+              <span class="qnum blue">02</span>
+              <span class="approach-category">PROTOTYPES &amp;<br>EXPERIMENTS</span>
+            </div>
             <h3>How should humans and AI work together?</h3>
-            <p>Make roles, boundaries, escalation, and accountability explicit before scaling.</p>
+            <p>Experiment with ideas, validate human-AI collaboration and learn quickly through working prototypes before scaling.</p>
+            <div class="approach-accent violet" aria-hidden="true"></div>
           </article>
           <article class="approach-card">
-            <span class="qnum green">03</span>
+            <div class="approach-card-head">
+              <span class="approach-icon aqua" aria-hidden="true">◎</span>
+              <span class="qnum green">03</span>
+              <span class="approach-category">IMPLEMENTATION<br>&amp; IMPACT</span>
+            </div>
             <h3>What evidence earns trust?</h3>
-            <p>Measure useful change in behaviour and outcomes, not activity or AI adoption alone.</p>
+            <p>Focus on measurable results, accountability and responsible implementation. Demonstrate value rather than just AI adoption.</p>
+            <div class="approach-accent aqua" aria-hidden="true"></div>
           </article>
         </div>
       </div>
@@ -114,13 +114,9 @@
     <section class="section work-section" id="work">
       <div class="orb orb-work"></div>
       <div class="shell">
-        <div class="section-head compact-head">
-          <div>
-            <p class="eyebrow">PORTFOLIO</p>
-            <h2>Ideas tested in the real world.</h2>
-            <p>A small selection of prototypes and applied AI experiments.</p>
-          </div>
-          <span class="section-note">Projects · Prototypes · Experiments</span>
+        <div class="v3-section-title">
+          <h2>Portfolio</h2>
+          <p>Selected AI projects and prototypes from Logika AI Canvas.</p>
         </div>
 
         <div class="project-grid">
@@ -168,47 +164,54 @@
 
     <section class="section insights-section" id="insights">
       <div class="shell">
-        <div class="section-head compact-head">
-          <div>
-            <p class="eyebrow">LATEST THINKING</p>
-            <h2>Articles &amp; Insights.</h2>
-            <p>Long enough to think. Short enough to use.</p>
-          </div>
-          <a class="section-link" href="https://prakash-raman.medium.com/" target="_blank" rel="noopener noreferrer">View all articles →</a>
+        <div class="v3-section-title">
+          <h2>Articles &amp; Insights</h2>
+          <p>Practical ideas, lessons and insights from building and applying AI.</p>
+          <a class="section-link" href="https://prakash-raman.medium.com/" target="_blank" rel="noopener noreferrer">View all published articles →</a>
         </div>
 
         <div class="insight-grid" id="latest-insights"></div>
       </div>
     </section>
 
-    <section class="section closing-section" id="connect">
-      <div class="shell closing-layout">
-        <div>
-          <p class="eyebrow">ABOUT LOGIKA AI CANVAS</p>
-          <h2>A work in progress.</h2>
-          <p>Logika AI Canvas is an evolving space for practical thinking and experimentation around AI, Agile, people, process, delivery and governance.</p>
-        </div>
-
-        <div class="contact-card">
-          <span class="contact-kicker">GET IN TOUCH</span>
-          <h3>Start a conversation.</h3>
-          <p>Questions, ideas or opportunities to collaborate?</p>
-          <a href="mailto:logikacanvas@gmail.com">logikacanvas@gmail.com →</a>
+    <section class="section subscribe-section" id="updates" aria-labelledby="updates-title">
+      <div class="shell">
+        <div class="subscribe-panel">
+          <div class="subscribe-icon" aria-hidden="true">✉</div>
+          <div class="subscribe-content">
+            <h2 id="updates-title">Get updates by email</h2>
+            <p>Receive notifications when a new article or portfolio update is published.</p>
+            <div class="subscribe-preview" aria-label="Email subscription preview, not yet active">
+              <input type="email" placeholder="Enter your email address" aria-label="Email address" disabled />
+              <button class="button button-primary" type="button" disabled>Subscribe</button>
+            </div>
+            <p class="subscribe-disclaimer">Subscription service is being configured. Signups are not yet active.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="shell closing-signature">
-        <strong>Ideas. Insights. Impact.</strong>
-        <span>Practical AI, tested in the real world.</span>
+    <section class="section closing-section" id="connect">
+      <div class="shell">
+        <div class="v3-section-title">
+          <h2>Let's Connect</h2>
+          <p>Have a question, an idea to discuss, or an opportunity to collaborate?<br>Feel free to reach out through any of the channels below.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:logikacanvas@gmail.com"><span aria-hidden="true">✉</span> Email</a>
+          <a href="https://www.youtube.com/@LogikaAICanvas" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> YouTube</a>
+          <a href="https://prakash-raman.medium.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">M</span> Medium</a>
+          <a href="https://www.instagram.com/logikaaicanvas/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> Instagram</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="shell footer-grid">
+  <footer class="v3-footer">
+    <div class="shell footer-content">
       <img src="assets/logo-horizontal-light.svg" alt="Logika AI Canvas" />
-      <p>Practical thinking for AI-assisted work.</p>
-      <p>© 2026 Logika AI Canvas</p>
+      <p>Practical AI Transformation · Projects, Experiments, and Applied Insights</p>
+      <small>© 2026 Logika AI Canvas</small>
     </div>
   </footer>
 
