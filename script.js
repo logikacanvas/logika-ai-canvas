@@ -15,7 +15,30 @@ menu?.addEventListener('click',()=>{
   const isOpen=nav.classList.toggle('open');
   menu.setAttribute('aria-expanded',String(isOpen));
 });
-navLinks.forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+navLinks.forEach(a=>a.addEventListener('click',()=>{
+  nav?.classList.remove('open');
+  menu?.setAttribute('aria-expanded','false');
+}));
+
+// Bring Website 2's reliable mobile/anchor navigation to V3.
+// Keep native anchor links as the fallback if JavaScript is unavailable.
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    const id=link.getAttribute('href').slice(1);
+    if(!id) return;
+    const target=document.getElementById(id);
+    if(!target) return;
+    event.preventDefault();
+    const header=document.getElementById('site-header');
+    const offset=header?.getBoundingClientRect().height||0;
+    const top=Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset);
+    window.scrollTo({top,behavior:'auto'});
+    if(window.location.hash!=='#'+id) window.history.replaceState(null,'','#'+id);
+    nav?.classList.remove('open');
+    menu?.setAttribute('aria-expanded','false');
+    setActive();
+  });
+});
 
 const toast=document.getElementById('toast');
 const notifyBtn=document.getElementById('notify-btn');
