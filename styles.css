@@ -435,3 +435,29 @@ body{background:#f9fcff}
  .canvas-card i{width:36px;height:36px;font-size:20px;right:9px}
  .finsight-visual .voice-ring-a{width:94px;height:94px}
 }
+
+
+/* V3 mobile flow: retain the desktop SVG on desktop, show clear connecting
+   directional arrows between staggered cards on small screens. */
+@media (max-width:760px) {
+  .canvas-wrap { height: 396px; }
+  .card-one { top: 44px; }
+  .card-two { top: 158px; }
+  .card-three { top: 272px; }
+  .canvas-card { overflow: visible; }
+  .card-one::after,
+  .card-two::after {
+    position: absolute;
+    bottom: -43px;
+    z-index: 4;
+    color: #287ce9;
+    font-family: Arial, sans-serif;
+    font-weight: 500;
+    font-size: 37px;
+    line-height: 1;
+    text-shadow: 0 1px 1px rgba(255,255,255,.7);
+    pointer-events: none;
+  }
+  .card-one::after { content: '↘'; right: 1px; }
+  .card-two::after { content: '↙'; left: 4px; }
+}
