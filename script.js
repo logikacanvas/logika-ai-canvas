@@ -96,3 +96,23 @@ document.addEventListener('click', (event) => {
   window.scrollTo({ top, left: 0, behavior: 'instant' });
   setActive();
 });
+
+
+// Mobile-only hero navigation: handle taps before the shared anchor handler.
+// Keep desktop navigation unchanged.
+document.querySelectorAll('.hero-actions a[href^="#"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    const id = link.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const offset = document.getElementById('site-header')?.getBoundingClientRect().height || 0;
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+    window.scrollTo({ top, left: 0, behavior: 'instant' });
+    nav?.classList.remove('open');
+    menu?.setAttribute('aria-expanded', 'false');
+    setActive();
+  }, true);
+});
