@@ -33,6 +33,7 @@ ARTICLES.forEach(article => {
   card.target = "_blank";
   card.rel = "noopener noreferrer";
   card.innerHTML = `
+    <span class="article-art" aria-hidden="true"></span>
     <p class="micro">${article.category}</p>
     <h3>${article.title}</h3>
     <p>${article.description}</p>
