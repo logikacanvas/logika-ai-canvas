@@ -67,3 +67,22 @@ navLinks.forEach(a=>a.addEventListener("click",()=>{
   nav.classList.remove("open");
   menu?.setAttribute("aria-expanded","false");
 }));
+// Match the proven V2 navigation behavior while preserving V3's layout.
+// Apply to internal section links, including the hero buttons.
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', event => {
+    const id = link.getAttribute('href').slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    const header = document.getElementById('site-header');
+    const offset = header ? header.getBoundingClientRect().height : 0;
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+    window.scrollTo({ top, behavior: 'auto' });
+    if (window.location.hash !== '#' + id) window.history.replaceState(null, '', '#' + id);
+    nav?.classList.remove('open');
+    menu?.setAttribute('aria-expanded', 'false');
+    setActive();
+  });
+});
