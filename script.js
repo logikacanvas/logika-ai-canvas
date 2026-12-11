@@ -67,22 +67,32 @@ navLinks.forEach(a=>a.addEventListener("click",()=>{
   nav.classList.remove("open");
   menu?.setAttribute("aria-expanded","false");
 }));
-// Match the proven V2 navigation behavior while preserving V3's layout.
-// Apply to internal section links, including the hero buttons.
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', event => {
-    const id = link.getAttribute('href').slice(1);
-    if (!id) return;
-    const target = document.getElementById(id);
-    if (!target) return;
-    event.preventDefault();
-    const header = document.getElementById('site-header');
-    const offset = header ? header.getBoundingClientRect().height : 0;
-    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
-    window.scrollTo({ top, behavior: 'auto' });
-    if (window.location.hash !== '#' + id) window.history.replaceState(null, '', '#' + id);
-    nav?.classList.remove('open');
-    menu?.setAttribute('aria-expanded', 'false');
-    setActive();
-  });
+// Prevent saved anchors and browser scroll restoration from opening V3 mid-page.
+// Direct navigation and reload always start at the hero; intentional clicks scroll below.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const resetInitialScroll = () => {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+};
+resetInitialScroll();
+window.addEventListener('pageshow', resetInitialScroll);
+window.addEventListener('load', resetInitialScroll, { once: true });
+
+// Delegate navigation for Safari, WhatsApp's in-app browser and desktop browsers.
+// Do not persist hashes: reloading the preview must start from the hero.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const id = link.getAttribute('href').slice(1);
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  event.preventDefault();
+  const header = document.getElementById('site-header');
+  const offset = header?.getBoundingClientRect().height || 0;
+  const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+  nav?.classList.remove('open');
+  menu?.setAttribute('aria-expanded', 'false');
+  window.scrollTo({ top, left: 0, behavior: 'instant' });
+  setActive();
 });
