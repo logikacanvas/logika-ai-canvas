@@ -66,3 +66,18 @@ navLinks.forEach(a=>a.addEventListener("click",()=>{
   nav.classList.remove("open");
   menu?.setAttribute("aria-expanded","false");
 }));
+// V2 mobile hero navigation hotfix. Preserve native anchors as a fallback.
+document.querySelectorAll('.hero-actions a[href^="#"]').forEach(link => {
+  link.addEventListener('click', event => {
+    const id = link.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    const header = document.getElementById('site-header');
+    const offset = header ? header.getBoundingClientRect().height : 0;
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+    window.scrollTo({top, behavior:'auto'});
+    if (window.location.hash !== '#' + id) window.history.replaceState(null, '', '#' + id);
+    setActive();
+  });
+});

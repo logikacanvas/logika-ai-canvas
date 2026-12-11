@@ -225,3 +225,8 @@ footer{background:#fff;border-top:1px solid #e2ebf2}
   .social-nav{gap:7px}
   .social-nav svg{width:21px;height:21px}
 }
+/* V2 mobile navigation hotfix: decorative layers cannot block links. */
+.hero .orb,.hero .wave{pointer-events:none}
+.hero-grid{position:relative;z-index:1}
+.hero-actions{position:relative;z-index:3}
+.hero-actions .button{position:relative;z-index:3;touch-action:manipulation;cursor:pointer}
