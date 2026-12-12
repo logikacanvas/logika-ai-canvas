@@ -9,6 +9,48 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <style>
+
+  /* Portfolio card refinements, scoped to V3. Leave other sections unchanged. */
+  .work-section .project-grid{align-items:stretch}
+  .work-section .project-card{grid-template-columns:185px minmax(0,1fr);gap:18px;padding:18px;min-height:254px;align-items:center}
+  .work-section .project-visual{grid-column:1;grid-row:1;width:185px;height:175px}
+  .work-section .project-copy{grid-column:2;grid-row:1;align-self:center;min-width:0}
+  .work-section .project-card .micro{display:block;font-size:10px;line-height:1.25;letter-spacing:.09em;color:#2366a2;margin:0 0 7px}
+  .work-section .project-card h3{font-size:clamp(19px,1.7vw,23px);line-height:1.17;margin:0 0 9px}
+  .work-section .project-copy>p:not(.micro){font-size:13px;line-height:1.52}
+  .work-section .project-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0}
+  .work-section .project-links a{min-width:0;white-space:nowrap;padding:9px 11px;font-size:12px}
+  .work-section .pm-visual{display:flex;flex-direction:column;gap:15px;padding:14px 9px}
+  .work-section .pm-flow-main{display:flex;justify-content:center;align-items:center;gap:3px;width:100%;white-space:nowrap}
+  .work-section .flow-node{font-size:8px;padding:8px 5px}
+  .work-section .flow-arrow{font-size:11px}
+  .work-section .pm-outcomes{display:flex;align-items:center;justify-content:space-around;width:100%;border:1px solid #d5eafa;border-radius:10px;background:rgba(255,255,255,.82);padding:8px 3px;color:#1d679c;font-size:9px;font-weight:700;gap:3px;white-space:nowrap}
+  @media(max-width:1100px){
+    .work-section .project-card{grid-template-columns:1fr;gap:14px;padding:18px;min-height:0}
+    .work-section .project-visual{grid-column:1;grid-row:1;width:100%;height:148px}
+    .work-section .project-copy{grid-column:1;grid-row:2}
+    .work-section .project-card h3{font-size:21px}
+    .work-section .project-copy>p:not(.micro){font-size:14px}
+    .work-section .flow-node{font-size:10px;padding:9px 8px}
+    .work-section .flow-arrow{font-size:14px}
+    .work-section .pm-outcomes{font-size:11px}
+  }
+  @media(max-width:760px){
+    .work-section .project-card{padding:18px;gap:17px;border-radius:22px}
+    .work-section .project-visual{height:148px}
+    .work-section .project-card h3{font-size:23px}
+    .work-section .project-card .micro{font-size:10px}
+    .work-section .project-links a{font-size:13px;padding:11px 12px}
+    .work-section .pm-outcomes{max-width:320px;margin:0 auto}
+  }
+  @media(max-width:380px){
+    .work-section .flow-node{font-size:8px;padding:8px 5px}
+    .work-section .flow-arrow{font-size:11px}
+    .work-section .project-links{gap:6px}
+    .work-section .project-links a{font-size:12px;padding:10px 9px}
+  }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -124,46 +166,49 @@
       <div class="shell">
         <div class="v3-section-title">
           <h2>Portfolio</h2>
-          <p>Selected AI projects and prototypes from Logika AI Canvas.</p>
+          <p>Selected AI applications and applied projects from Logika AI Canvas.</p>
         </div>
 
         <div class="project-grid">
           <article class="project-card">
             <div class="project-copy">
-              <p class="micro">VOICE-FIRST AI PROTOTYPE</p>
+              <p class="micro">VOICE-FIRST AI APPLICATION</p>
               <h3>Senior FinSight AI</h3>
-              <p>Helping people understand complex insurance and financial documents through simpler conversation.</p>
+              <p>A voice-first AI application that helps people understand insurance and financial documents through simpler, guided conversations. Upload a document, ask questions in everyday language, and hear clear explanations.</p>
               <div class="project-links">
-                <a href="https://www.youtube.com/watch?v=CJyi1KfPFJ0" target="_blank" rel="noopener noreferrer" aria-label="Watch Senior FinSight AI demo on YouTube">Demo →</a>
-                <a href="https://medium.com/logika-ai-canvas/how-i-built-a-voice-first-ai-app-for-senior-citizens-part-1-eee6f41a22c3" target="_blank" rel="noopener noreferrer" aria-label="Read Senior FinSight AI build article">Article →</a>
+                <a href="https://senior-finsight-dev.logikacanvas.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Try the hosted Senior FinSight AI app preview">Try the App ↗</a>
+                <a href="https://www.youtube.com/watch?v=CJyi1KfPFJ0" target="_blank" rel="noopener noreferrer" aria-label="Watch the Senior FinSight AI hackathon demo on YouTube">Demo →</a>
+                <a href="https://medium.com/logika-ai-canvas/how-i-built-a-voice-first-ai-app-for-senior-citizens-part-1-eee6f41a22c3" target="_blank" rel="noopener noreferrer" aria-label="Read the Senior FinSight AI build article">Article →</a>
               </div>
             </div>
-            <a class="project-visual finsight-visual project-try-link" href="https://senior-finsight-dev.logikacanvas.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Try the live Senior FinSight AI prototype">
+            <a class="project-visual finsight-visual project-try-link" href="https://senior-finsight-dev.logikacanvas.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open the hosted Senior FinSight AI app preview">
               <div class="voice-ring voice-ring-a"></div>
               <div class="voice-ring voice-ring-b"></div>
               <div class="voice-core">AI</div>
-              <span>TRY PROTOTYPE ↗</span>
+              <span>APP PREVIEW ↗</span>
             </a>
           </article>
 
           <article class="project-card">
             <div class="project-copy">
-              <p class="micro">AI + PROJECT MANAGEMENT</p>
+              <p class="micro">AI-ASSISTED PROJECT DELIVERY</p>
               <h3>AI Project Management Assistant</h3>
-              <p>Using deterministic project logic and AI interpretation to reduce manual status consolidation.</p>
+              <p>An AI-assisted workflow that brings project data, automation, and structured logic together to simplify status reporting, surface risks, and reduce manual coordination.</p>
               <div class="project-links">
                 <a href="https://www.youtube.com/watch?v=iJ-wsWQpQ6A" target="_blank" rel="noopener noreferrer" aria-label="Watch AI Project Management Assistant demo on YouTube">Demo →</a>
-                <a href="https://medium.com/logika-ai-canvas/inside-my-ai-project-manager-agent-part-3-75105c41c052" target="_blank" rel="noopener noreferrer" aria-label="Read AI Project Manager architecture article">Article →</a>
+                <a href="https://medium.com/logika-ai-canvas/inside-my-ai-project-manager-agent-part-3-75105c41c052" target="_blank" rel="noopener noreferrer" aria-label="Read the AI Project Management Assistant architecture article">Article →</a>
               </div>
             </div>
-            <div class="project-visual pm-visual" aria-hidden="true">
-              <div class="flow-node">ASANA</div>
-              <div class="flow-arrow">→</div>
-              <div class="flow-node">n8n</div>
-              <div class="flow-arrow">→</div>
-              <div class="flow-node">AI</div>
-              <div class="flow-arrow">→</div>
-              <div class="flow-node">SLACK</div>
+            <div class="project-visual pm-visual" aria-label="Project workflow: Asana to n8n to AI to Slack, syncing data, processing information, and reporting">
+              <div class="pm-flow-main" aria-hidden="true">
+                <span class="flow-node">ASANA</span><span class="flow-arrow">→</span>
+                <span class="flow-node">n8n</span><span class="flow-arrow">→</span>
+                <span class="flow-node">AI</span><span class="flow-arrow">→</span>
+                <span class="flow-node">SLACK</span>
+              </div>
+              <div class="pm-outcomes" aria-hidden="true">
+                <span>✓ Sync</span><span>✓ Process</span><span>✓ Report</span>
+              </div>
             </div>
           </article>
         </div>
