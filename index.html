@@ -51,6 +51,39 @@
     .work-section .project-links a{font-size:12px;padding:10px 9px}
   }
   </style>
+  <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css" />
+  <style>
+/* Brevo newsletter integration: scoped to the existing Logika blue panel. */
+.logika-newsletter{background:transparent!important;padding:0!important;text-align:left!important;font-family:Inter,Arial,sans-serif!important}
+.logika-newsletter .sib-form-container,.logika-newsletter #sib-container{max-width:none!important;width:100%!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;min-height:0!important}
+.logika-newsletter #sib-form{display:flex;flex-direction:column;gap:9px}
+.logika-newsletter .subscribe-preview{display:flex;gap:10px;align-items:stretch}
+.logika-newsletter .newsletter-email{flex:1;min-width:0;padding:0}
+.logika-newsletter .newsletter-email .form__entry,.logika-newsletter .newsletter-email .form__label-row,.logika-newsletter .newsletter-email .entry__field{width:100%;padding:0;margin:0;background:transparent;border:0}
+.logika-newsletter .newsletter-email input{display:block;width:100%;min-width:0;min-height:47px;padding:12px 16px;border:1px solid #a5c9e8;border-radius:9px;background:#fff;font:inherit;font-size:15px;color:#183657}
+.logika-newsletter .newsletter-email input::placeholder{color:#7386a0}
+.logika-newsletter .sib-form-block__button{display:flex;align-items:center;justify-content:center;min-height:47px;min-width:140px;border:0;border-radius:9px;cursor:pointer;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:700;background:linear-gradient(130deg,#168bf5,#0053df);color:#fff}
+.logika-newsletter .newsletter-consent{font-size:12px;color:#20466f}
+.logika-newsletter .newsletter-consent label{display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+.logika-newsletter .newsletter-consent input{width:17px;height:17px;flex:none;margin:0;accent-color:#1268ee}
+.logika-newsletter .newsletter-consent .checkbox{display:none}
+.logika-newsletter .newsletter-privacy{font-size:11px!important;line-height:1.5;color:#45648b!important;margin:0!important}
+.logika-newsletter .newsletter-privacy a{color:#075bc4;text-decoration:underline}
+.logika-newsletter .newsletter-captcha{min-height:65px;display:flex;align-items:center}
+.logika-newsletter .sib-form-message-panel{display:none;max-width:none!important;padding:10px 13px!important;margin:0 0 12px!important;font-size:13px!important;border:1px solid;border-radius:8px}
+.logika-newsletter #success-message{background:#e7faf0!important;color:#085229!important;border-color:#13ce66!important}
+.logika-newsletter #error-message{background:#ffeded!important;color:#661d1d!important;border-color:#ff4949!important}
+.logika-newsletter .sib-form-message-panel__text{display:flex!important;align-items:center}
+.logika-newsletter .entry__error{font-size:12px;color:#a42626;line-height:1.5;margin-top:3px}
+.logika-newsletter .input--hidden,.newsletter-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.logika-newsletter .sib-hide-loader-icon{display:none;width:16px;height:16px;fill:currentColor}
+@media(max-width:760px){
+ .logika-newsletter .subscribe-preview{flex-direction:column;gap:9px}
+ .logika-newsletter .sib-form-block__button{width:100%}
+ .logika-newsletter .newsletter-consent,.logika-newsletter .newsletter-privacy{font-size:12px!important;text-align:left}
+ .logika-newsletter .newsletter-captcha{justify-content:center}
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -233,12 +266,58 @@
           <div class="subscribe-icon" aria-hidden="true">✉</div>
           <div class="subscribe-content">
             <h2 id="updates-title">Get updates by email</h2>
-            <p>Receive notifications when a new article or portfolio update is published.</p>
-            <div class="subscribe-preview" aria-label="Email subscription preview, not yet active">
-              <input type="email" placeholder="Enter your email address" aria-label="Email address" disabled />
-              <button class="button button-primary" type="button" disabled>Subscribe</button>
+            <p>Occasional articles, projects and AI insights. No unnecessary emails.</p>
+            <div class="sib-form logika-newsletter">
+              <div id="sib-form-container" class="sib-form-container">
+                <div id="error-message" role="alert" aria-atomic="true" class="sib-form-message-panel">
+                  <div class="sib-form-message-panel__text"><span class="sib-form-message-panel__inner-text">Your subscription could not be saved. Please try again.</span></div>
+                </div>
+                <div id="success-message" role="status" aria-atomic="true" class="sib-form-message-panel">
+                  <div class="sib-form-message-panel__text"><span class="sib-form-message-panel__inner-text">Please check your email and click the confirmation link to complete your subscription.</span></div>
+                </div>
+                <div id="sib-container" class="sib-container--large sib-container--vertical">
+                  <form id="sib-form" method="POST" action="https://b3beaf22.sibforms.com/serve/MUIFAGQkf-zfB_3w463WiKpLc8LcXW0F4c-V7pm1mLRNHshIQ4f_VAOWL22GBymBs5YQ4oCyqyXgJ22YDfS5HS-O0G7M8od84z-a9887veyd8ZxcEWRqZIDnSp0kcFDnZGcvyM0kXKVlhWW2VBQMHay31_4MaAJ0LAR-5En3Q4-r454GvapfFc_dfTmgRSbob-OHgbJAVSh59ZCgsQ==" data-type="subscription">
+                    <div class="subscribe-preview">
+                      <div class="sib-input sib-form-block newsletter-email">
+                        <div class="form__entry entry_block">
+                          <div class="form__label-row">
+                            <label class="newsletter-visually-hidden" for="EMAIL">Enter your email address to subscribe</label>
+                            <div class="entry__field">
+                              <input class="input" type="email" id="EMAIL" name="EMAIL" autocomplete="email" placeholder="Enter your email address" data-required="true" required aria-describedby="newsletter-email-help"/>
+                            </div>
+                          </div>
+                          <div class="entry__error entry__error--primary" id="sib-field-7abd584ae7885f85403ae9ee684edef9-3-error"></div>
+                        </div>
+                      </div>
+                      <div class="sib-form-block">
+                        <button class="button button-primary sib-form-block__button sib-form-block__button-with-loader" type="submit" form="sib-form">
+                          <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M460 374l-21-12c-5-3-7-10-4-16 30-60 28-132-6-190-34-59-95-96-162-100-6 0-11-5-11-12V20c0-7 6-12 13-12 83 4 160 51 202 124 42 73 44 162 6 237-3 6-11 8-17 5z"/></svg>
+                          Subscribe
+                        </button>
+                      </div>
+                    </div>
+                    <div class="sib-optin sib-form-block newsletter-consent" data-required="true">
+                      <div class="form__entry entry_mcq">
+                        <div class="form__label-row">
+                          <div class="entry__choice">
+                            <label for="OPT_IN"><input type="checkbox" class="input_replaced" value="1" id="OPT_IN" name="OPT_IN" required/> <span class="checkbox checkbox_tick_positive" aria-hidden="true"></span><span>I agree to receive occasional email updates from Logika AI Canvas.</span></label>
+                          </div>
+                        </div>
+                        <div id="sib-field-7abd584ae7885f85403ae9ee684edef9-4-error" class="entry__error entry__error--primary"></div>
+                      </div>
+                    </div>
+                    <p class="newsletter-privacy">Unsubscribe anytime. We use Brevo to manage email subscriptions. <a href="https://www.brevo.com/en/legal/privacypolicy/" target="_blank" rel="noopener noreferrer">Brevo Privacy Policy</a>.</p>
+                    <div class="sib-captcha sib-form-block newsletter-captcha">
+                      <div class="form__entry entry_block"><div class="form__label-row">
+                        <div class="cf-turnstile g-recaptcha" data-sitekey="0x4AAAAAAGtRLXvKOB7xAyeM" id="sib-captcha" data-callback="handleCaptchaResponse" data-language="en"></div>
+                      </div><div id="sib-field-7abd584ae7885f85403ae9ee684edef9-6-error" class="entry__error entry__error--primary"></div></div>
+                    </div>
+                    <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+                    <input type="hidden" name="locale" value="en"/>
+                  </form>
+                </div>
+              </div>
             </div>
-            <p class="subscribe-disclaimer">Subscription service is being configured. Signups are not yet active.</p>
           </div>
         </div>
       </div>
@@ -268,6 +347,25 @@
     </div>
   </footer>
 
+  <script>
+    function handleCaptchaResponse(){
+      const captcha=document.getElementById('sib-captcha');
+      if(captcha) captcha.dispatchEvent(new Event('captchaChange'));
+      window.grecaptcha=window.turnstile;
+    }
+    window.REQUIRED_CODE_ERROR_MESSAGE='Please choose a country code';
+    window.LOCALE='en';
+    window.EMAIL_INVALID_MESSAGE=window.SMS_INVALID_MESSAGE='The information provided is invalid. Please review the field format and try again.';
+    window.REQUIRED_ERROR_MESSAGE='This field cannot be left blank.';
+    window.GENERIC_INVALID_MESSAGE='The information provided is invalid. Please review the field format and try again.';
+    window.INVALID_NUMBER='The information provided is invalid. Please review the field format and try again.';
+    window.INVALID_DATE='Please enter a valid date';
+    window.REQUIRED_MULTISELECT_MESSAGE='Please select at least 1 option';
+    window.translation={common:{selectedList:'{quantity} list selected',selectedLists:'{quantity} lists selected',selectedOption:'{quantity} selected',selectedOptions:'{quantity} options selected'}};
+    var AUTOHIDE=Boolean(0);
+  </script>
+  <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script src="script.js"></script>
 </body>
 </html>
