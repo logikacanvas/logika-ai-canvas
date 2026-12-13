@@ -81,6 +81,9 @@
 .logika-newsletter .newsletter-privacy a{color:#075bc4;text-decoration:underline}
 .logika-newsletter .newsletter-captcha{min-height:65px;display:flex;align-items:center}
 .logika-newsletter .sib-form-message-panel{display:none;max-width:none!important;padding:10px 13px!important;margin:0 0 12px!important;font-size:13px!important;border:1px solid;border-radius:8px}
+/* Brevo signals actual form results by applying --active; never hide that state. */
+.logika-newsletter .sib-form-message-panel.sib-form-message-panel--active{display:block!important}
+.logika-newsletter .sib-form-message-panel.sib-form-message-panel--active .sib-form-message-panel__inner-text{display:block!important}
 .logika-newsletter #success-message{background:#e7faf0!important;color:#085229!important;border-color:#13ce66!important}
 .logika-newsletter #error-message{background:#ffeded!important;color:#661d1d!important;border-color:#ff4949!important}
 .logika-newsletter .sib-form-message-panel__text{display:flex!important;align-items:center}
