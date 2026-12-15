@@ -1,48 +1,74 @@
 const ARTICLES = [
   {
-    title: "How I Built a Voice-First AI App for Senior Citizens. Part 1",
+    title: "How I Built a Voice-First AI App for Senior Citizens",
     category: "VOICE-FIRST AI + BUILD STORY",
-    description: "From an everyday problem to a working AI prototype at the Build for Bharat hackathon.",
-    displayDate: "Dec 2026",
-    readTime: "6 min read",
-    url: "https://medium.com/logika-ai-canvas/how-i-built-a-voice-first-ai-app-for-senior-citizens-part-1-eee6f41a22c3"
+    description: "From identifying an everyday problem to building and deploying a voice-first AI application.",
+    parts: [
+      {label: "Part 1", url: "https://medium.com/logika-ai-canvas/how-i-built-a-voice-first-ai-app-for-senior-citizens-part-1-eee6f41a22c3"},
+      {label: "Part 2", url: "https://medium.com/logika-ai-canvas/how-i-built-a-voice-first-ai-app-for-senior-citizens-part-2-867905a369c9?sk=db93affc0165c1771f9cdf75cd01467d"}
+    ]
   },
   {
-    title: "Inside My AI Project Manager Agent. Part 3",
+    title: "Building an AI Project Manager Agent",
     category: "AI AGENTS + PROJECT MANAGEMENT",
-    description: "From LLM-centric thinking to a more deterministic architecture.",
-    displayDate: "Oct 13, 2026",
-    readTime: "5 min read",
-    url: "https://medium.com/logika-ai-canvas/inside-my-ai-project-manager-agent-part-3-75105c41c052"
+    description: "From a local AI workflow to automated project reporting with Asana, n8n and Slack, and a more deterministic architecture.",
+    parts: [
+      {label: "Part 1", url: "https://medium.com/logika-ai-canvas/how-i-built-an-ai-project-manager-agent-using-free-tools-part-1-925b752d548c"},
+      {label: "Part 2", url: "https://medium.com/logika-ai-canvas/how-to-automate-project-management-tasks-using-ai-part-2-af8a0d8fcf9b"},
+      {label: "Part 3", url: "https://medium.com/logika-ai-canvas/inside-my-ai-project-manager-agent-part-3-75105c41c052"}
+    ]
   },
   {
-    title: "How to Automate Project Management Tasks Using AI. Part 2",
-    category: "AI AGENTS + PROJECT MANAGEMENT",
-    description: "From Asana tasks to AI analysis and Slack updates.",
-    displayDate: "Oct 5, 2026",
-    readTime: "7 min read",
-    url: "https://medium.com/logika-ai-canvas/how-to-automate-project-management-tasks-using-ai-part-2-af8a0d8fcf9b"
+    title: "AI-First Transformation: How to Redesign Work Around Humans and AI Agents",
+    category: "AI TRANSFORMATION + FRAMEWORKS",
+    description: "Exploring BCG’s Deploy, Reshape and Invent framework to move beyond AI adoption and rethink how work gets done.",
+    parts: [
+      {label: "Read article", url: "https://medium.com/logika-ai-canvas/ai-first-transformation-how-to-redesign-work-around-humans-and-ai-agents-ba021da3f683"}
+    ]
   }
 ];
 
+// Keep the existing card art and responsive grid. Each part is an independent link.
 const container = document.getElementById("latest-insights");
-ARTICLES.forEach(article => {
-  const card = document.createElement("a");
-  card.className = "article-card";
-  card.href = article.url;
-  card.target = "_blank";
-  card.rel = "noopener noreferrer";
-  card.innerHTML = `
-    <span class="article-art" aria-hidden="true"></span>
-    <p class="micro">${article.category}</p>
-    <h3>${article.title}</h3>
-    <p>${article.description}</p>
-    <div class="article-meta">
-      <span>${article.readTime} · ${article.displayDate}</span>
-      <b>Read article →</b>
-    </div>`;
-  container?.appendChild(card);
-});
+if (container) {
+  const articleStyles = document.createElement("style");
+  articleStyles.textContent = `
+    #latest-insights .article-meta{justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px}
+    #latest-insights .article-part-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;box-sizing:border-box;padding:7px 11px;border:1px solid #86ace9;border-radius:8px;background:#fff;color:#0c52c9;font-size:12px;font-weight:700;line-height:1.25;text-decoration:none;white-space:nowrap}
+    #latest-insights .article-part-link:hover{background:#edf5ff;border-color:#458fea}
+    #latest-insights .article-part-link:focus-visible{outline:2px solid #1268ee;outline-offset:3px}
+    @media(max-width:760px){#latest-insights .article-part-link{min-height:44px;padding:9px 12px;font-size:13px}}
+  `;
+  document.head.appendChild(articleStyles);
+  ARTICLES.forEach(article => {
+    const card = document.createElement("article");
+    card.className = "article-card";
+    const art = document.createElement("span");
+    art.className = "article-art";
+    art.setAttribute("aria-hidden", "true");
+    const category = document.createElement("p");
+    category.className = "micro";
+    category.textContent = article.category;
+    const title = document.createElement("h3");
+    title.textContent = article.title;
+    const description = document.createElement("p");
+    description.textContent = article.description;
+    const links = document.createElement("div");
+    links.className = "article-meta";
+    article.parts.forEach(part => {
+      const link = document.createElement("a");
+      link.className = "article-part-link";
+      link.href = part.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = part.label + " →";
+      link.setAttribute("aria-label", part.label + ": " + article.title + " (opens in a new tab)");
+      links.appendChild(link);
+    });
+    card.append(art, category, title, description, links);
+    container.appendChild(card);
+  });
+}
 
 const navLinks=[...document.querySelectorAll(".main-nav a[data-section]")];
 const sections=navLinks.map(a=>document.getElementById(a.dataset.section)).filter(Boolean);
