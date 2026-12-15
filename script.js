@@ -1,5 +1,6 @@
 const ARTICLES = [
   {
+    id: "finsight-articles",
     title: "How I Built a Voice-First AI App for Senior Citizens",
     category: "VOICE-FIRST AI + BUILD STORY",
     description: "From identifying an everyday problem to building and deploying a voice-first AI application.",
@@ -9,6 +10,7 @@ const ARTICLES = [
     ]
   },
   {
+    id: "pm-articles",
     title: "Building an AI Project Manager Agent",
     category: "AI AGENTS + PROJECT MANAGEMENT",
     description: "From a local AI workflow to automated project reporting with Asana, n8n and Slack, and a more deterministic architecture.",
@@ -43,6 +45,7 @@ if (container) {
   ARTICLES.forEach(article => {
     const card = document.createElement("article");
     card.className = "article-card";
+    if (article.id) card.id = article.id;
     const art = document.createElement("span");
     art.className = "article-art";
     art.setAttribute("aria-hidden", "true");
